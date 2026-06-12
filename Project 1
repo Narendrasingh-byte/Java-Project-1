@@ -1,0 +1,35 @@
+import java.util.*;
+
+public class DecodeLabs_Java_P1 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Random random = new Random();
+
+        // Generate a random number 1 to 100
+        int targetNumber = random.nextInt(100) + 1;
+        boolean win = false;
+
+        System.out.println("Welcome to the Number Game!");
+        System.out.println("I have chosen a number between 1 and 100.");
+        while (!win) {
+            System.out.print("Enter your guess: ");
+            int guess = 0;
+           try {
+    guess = sc.nextInt();
+} catch (InputMismatchException e) {
+    System.out.println("Error: Please enter a valid whole number.");
+    sc.nextLine();
+    continue;
+}
+            if (guess == targetNumber) {
+                System.out.println("Correct! You win.");
+                win = true;
+            } else if (guess > targetNumber) {
+                System.out.println("Too High.");
+            } else {
+                System.out.println("Too Low.");
+            }
+        }
+        sc.close();
+    }
+}
